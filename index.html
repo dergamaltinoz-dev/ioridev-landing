@@ -12,6 +12,21 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     code, pre { font-family: 'JetBrains Mono', monospace; }
   </style>
+<style>
+#products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:76px;text-align:left;scroll-margin-top:88px}
+#products article{display:flex;flex-direction:column;padding:26px 24px 22px;border-radius:22px;background:#0c101a;border:1px solid #263045}
+#products article:hover{border-color:var(--accent)}
+#products small{color:var(--accent);font:600 12px 'JetBrains Mono',monospace}
+#products svg{margin:15px 0}
+#products h3{font-weight:800;font-size:25px;color:white}
+#products p{font-size:14px;color:#afbdd2;line-height:1.7;flex:1;margin:10px 0 22px}
+#products a{color:var(--accent);font-weight:700;font-size:14px;padding:14px 0;border-top:1px solid #273047}
+#products a:hover{text-decoration:underline}
+#products span{float:right}
+#products .store{font-size:12px;color:#bbc8db;padding:0;border:0}
+@media(min-width:901px){#products article:not(:first-child){padding-bottom:40px}}
+@media(max-width:900px){#products{grid-template-columns:1fr;max-width:520px;margin:55px auto 0}#products svg{max-height:130px}}
+</style>
 </head>
 <body class="bg-[#07090e] text-slate-100 min-h-screen selection:bg-indigo-500 selection:text-white relative overflow-x-hidden">
 
@@ -68,78 +83,31 @@
     </div>
 
     <!-- Live Products Section -->
-    <section id="products" class="mt-28 grid grid-cols-1 lg:grid-cols-2 gap-8 text-left">
-      
-      <!-- Card 1: Replik Legends (Live Product) -->
-      <div class="p-8 rounded-3xl bg-[#0c101a] border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between shadow-2xl relative group">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live on Google Play
-            </span>
-            <span class="text-xs text-slate-400 font-mono">Mobile App</span>
-          </div>
-
-          <h3 class="text-2xl font-bold mb-3 text-white">Replik Legends</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-6">
-            A production-grade mobile experience crafted with Flutter and Dart, serving gaming communities with rich interactive voice archives, character assets, and low-latency audio delivery.
-          </p>
-
-          <div class="grid grid-cols-2 gap-3 mb-8 text-xs font-mono">
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
-              <div class="text-slate-400 text-[10px] uppercase">Architecture</div>
-              <div class="text-slate-200 font-semibold mt-0.5">Flutter & Dart</div>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800/80">
-              <div class="text-slate-400 text-[10px] uppercase">Deployment</div>
-              <div class="text-slate-200 font-semibold mt-0.5">Google Play Store</div>
-            </div>
-          </div>
-        </div>
-
-        <a href="https://play.google.com/store/apps/details?id=com.sahsori.repliklegends" target="_blank" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-white font-medium text-xs flex items-center justify-center gap-2 transition">
-          <svg class="w-4 h-4 fill-current text-emerald-400" viewBox="0 0 24 24"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.986 1.986 0 0 1-.61-.397V2.211c.18-.174.39-.312.609-.397zm11.3 11.3l2.673 2.674-12.784 7.377 10.111-10.051zm2.673-2.228l-2.673 2.674L4.798.508l12.784 7.378zm1.096 1.096l3.87 2.233a1.272 1.272 0 0 1 0 2.203l-3.87 2.233-2.348-2.334 2.348-2.335z"/></svg>
-          <span>View on Google Play Store</span>
-        </a>
-      </div>
-
-      <!-- Card 2: Astral AI (Contextual Reasoning Engine) -->
-      <div class="p-8 rounded-3xl bg-[#0c101a] border border-indigo-500/30 hover:border-indigo-500/50 transition flex flex-col justify-between shadow-2xl relative group">
-        <div>
-          <div class="flex items-center justify-between mb-6">
-            <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Core AI Engine
-            </span>
-            <span class="text-xs text-slate-400 font-mono">Reasoning Pipeline</span>
-          </div>
-
-          <h3 class="text-2xl font-bold mb-3 text-white">Astral AI</h3>
-          <p class="text-slate-400 text-sm leading-relaxed mb-6">
-            A high-speed semantic synthesis engine built on Claude models. Engineered to handle contextual game lore synthesis, autonomous agent logic, and structured JSON output streaming.
-          </p>
-
-          <!-- Mock Terminal / Code Preview -->
-          <div class="rounded-xl bg-[#07090e] border border-slate-800/80 p-4 mb-6 text-xs text-left font-mono">
-            <div class="flex items-center space-x-1.5 mb-3 opacity-60">
-              <div class="w-2.5 h-2.5 rounded-full bg-rose-500"></div>
-              <div class="w-2.5 h-2.5 rounded-full bg-amber-500"></div>
-              <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
-              <span class="text-[10px] text-slate-400 ml-2">astral_inference.py</span>
-            </div>
-            <p class="text-slate-400"><span class="text-indigo-400">async def</span> <span class="text-purple-300">synthesize_lore</span>(hero_ctx):</p>
-            <p class="text-slate-400 pl-4">response = <span class="text-indigo-400">await</span> claude.messages.create(</p>
-            <p class="text-slate-400 pl-8">model=<span class="text-emerald-300">"claude-3-5-sonnet"</span>,</p>
-            <p class="text-slate-400 pl-8">system=<span class="text-emerald-300">"Context-aware gaming engine"</span>,</p>
-            <p class="text-slate-400 pl-4">)</p>
-            <p class="text-slate-400 pl-4"><span class="text-indigo-400">return</span> response.content</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2 text-xs text-indigo-400 font-mono font-medium">
-          <span>Integrated with Claude 3.5 & FastAPI</span>
-        </div>
-      </div>
-
+    <section id="products" aria-label="Products">
+      <article style="--accent:#47e4ac">
+        <small>Live on Google Play</small>
+        <svg aria-hidden="true" viewBox="0 0 -10 -25 340 205" width="100%" style="color:#47e4ac;background:radial-gradient(ellipse,#47e4ac20,transparent 70%)"><rect fill="currentColor" x="8" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="14" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="20" y="74" width="3" height="7" rx="1.5"/><rect fill="currentColor" x="26" y="73.5" width="3" height="8" rx="1.5"/><rect fill="currentColor" x="32" y="73.5" width="3" height="8" rx="1.5"/><rect fill="currentColor" x="38" y="72" width="3" height="11" rx="1.5"/><rect fill="currentColor" x="44" y="68.5" width="3" height="18" rx="1.5"/><rect fill="currentColor" x="50" y="66.5" width="3" height="22" rx="1.5"/><rect fill="currentColor" x="56" y="68" width="3" height="19" rx="1.5"/><rect fill="currentColor" x="62" y="69.5" width="3" height="16" rx="1.5"/><rect fill="currentColor" x="68" y="60.5" width="3" height="34" rx="1.5"/><rect fill="currentColor" x="74" y="54.5" width="3" height="46" rx="1.5"/><rect fill="currentColor" x="80" y="56.5" width="3" height="42" rx="1.5"/><rect fill="currentColor" x="86" y="67" width="3" height="21" rx="1.5"/><rect fill="currentColor" x="92" y="54" width="3" height="47" rx="1.5"/><rect fill="currentColor" x="98" y="42.5" width="3" height="70" rx="1.5"/><rect fill="currentColor" x="104" y="43" width="3" height="69" rx="1.5"/><rect fill="currentColor" x="110" y="56" width="3" height="43" rx="1.5"/><rect fill="currentColor" x="116" y="53" width="3" height="49" rx="1.5"/><rect fill="currentColor" x="122" y="35" width="3" height="85" rx="1.5"/><rect fill="currentColor" x="128" y="31" width="3" height="93" rx="1.5"/><rect fill="currentColor" x="134" y="44" width="3" height="67" rx="1.5"/><rect fill="currentColor" x="140" y="58" width="3" height="39" rx="1.5"/><rect fill="currentColor" x="146" y="35" width="3" height="85" rx="1.5"/><rect fill="currentColor" x="152" y="25" width="3" height="105" rx="1.5"/><rect fill="currentColor" x="158" y="34.5" width="3" height="86" rx="1.5"/><rect fill="currentColor" x="164" y="57.5" width="3" height="40" rx="1.5"/><rect fill="currentColor" x="170" y="42" width="3" height="71" rx="1.5"/><rect fill="currentColor" x="176" y="28" width="3" height="99" rx="1.5"/><rect fill="currentColor" x="182" y="31.5" width="3" height="92" rx="1.5"/><rect fill="currentColor" x="188" y="51" width="3" height="53" rx="1.5"/><rect fill="currentColor" x="194" y="53.5" width="3" height="48" rx="1.5"/><rect fill="currentColor" x="200" y="38" width="3" height="79" rx="1.5"/><rect fill="currentColor" x="206" y="37" width="3" height="81" rx="1.5"/><rect fill="currentColor" x="212" y="50" width="3" height="55" rx="1.5"/><rect fill="currentColor" x="218" y="65" width="3" height="25" rx="1.5"/><rect fill="currentColor" x="224" y="52" width="3" height="51" rx="1.5"/><rect fill="currentColor" x="230" y="48.5" width="3" height="58" rx="1.5"/><rect fill="currentColor" x="236" y="55" width="3" height="45" rx="1.5"/><rect fill="currentColor" x="242" y="67" width="3" height="21" rx="1.5"/><rect fill="currentColor" x="248" y="64" width="3" height="27" rx="1.5"/><rect fill="currentColor" x="254" y="61" width="3" height="33" rx="1.5"/><rect fill="currentColor" x="260" y="64" width="3" height="27" rx="1.5"/><rect fill="currentColor" x="266" y="69.5" width="3" height="16" rx="1.5"/><rect fill="currentColor" x="272" y="72" width="3" height="11" rx="1.5"/><rect fill="currentColor" x="278" y="71" width="3" height="13" rx="1.5"/><rect fill="currentColor" x="284" y="72" width="3" height="11" rx="1.5"/><rect fill="currentColor" x="290" y="73.5" width="3" height="8" rx="1.5"/><rect fill="currentColor" x="296" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="302" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="308" y="75" width="3" height="5" rx="1.5"/></svg>
+        <h3>Replik Legends</h3>
+        <p>Browse character voice lines and replay your favorite moments on Android.</p>
+        <a href="https://repliklegends.ioridev.tech/">Explore Replik Legends <span>↗</span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.sahsori.repliklegends">View on Google Play ↗</a>
+      </article>
+      <article style="--accent:#ab99ff">
+        <small>AI engine</small>
+        <svg aria-hidden="true" viewBox="0 0 -10 -25 340 205" width="100%" style="color:#ab99ff;background:radial-gradient(ellipse,#ab99ff20,transparent 70%)"><g fill="none" stroke="currentColor"><ellipse cx="160" cy="78" rx="100" ry="37" transform="rotate(0 160 78)"/><ellipse cx="160" cy="78" rx="100" ry="37" transform="rotate(60 160 78)"/><ellipse cx="160" cy="78" rx="100" ry="37" transform="rotate(120 160 78)"/></g><path fill="currentColor" d="M160 47Q163 75 191 78Q163 81 160 109Q157 81 129 78Q157 75 160 47"/></svg>
+        <h3>Astral AI</h3>
+        <p>Turn character details and game lore into structured responses for apps.</p>
+        <a href="https://astralai.ioridev.tech/">Explore Astral AI <span>↗</span></a>
+        
+      </article>
+      <article style="--accent:#efc17c">
+        <small>Interactive prototype</small>
+        <svg aria-hidden="true" viewBox="0 0 -10 -25 340 205" width="100%" style="color:#efc17c;background:radial-gradient(ellipse,#efc17c20,transparent 70%)"><rect fill="currentColor" x="8" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="14" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="20" y="74.5" width="3" height="6" rx="1.5"/><rect fill="currentColor" x="26" y="73.5" width="3" height="8" rx="1.5"/><rect fill="currentColor" x="32" y="72" width="3" height="11" rx="1.5"/><rect fill="currentColor" x="38" y="71.5" width="3" height="12" rx="1.5"/><rect fill="currentColor" x="44" y="73" width="3" height="9" rx="1.5"/><rect fill="currentColor" x="50" y="68" width="3" height="19" rx="1.5"/><rect fill="currentColor" x="56" y="63.5" width="3" height="28" rx="1.5"/><rect fill="currentColor" x="62" y="62.5" width="3" height="30" rx="1.5"/><rect fill="currentColor" x="68" y="68" width="3" height="19" rx="1.5"/><rect fill="currentColor" x="74" y="62.5" width="3" height="30" rx="1.5"/><rect fill="currentColor" x="80" y="52.5" width="3" height="50" rx="1.5"/><rect fill="currentColor" x="86" y="49.5" width="3" height="56" rx="1.5"/><rect fill="currentColor" x="92" y="57" width="3" height="41" rx="1.5"/><rect fill="currentColor" x="98" y="61" width="3" height="33" rx="1.5"/><rect fill="currentColor" x="104" y="44.5" width="3" height="66" rx="1.5"/><rect fill="currentColor" x="110" y="37" width="3" height="81" rx="1.5"/><rect fill="currentColor" x="116" y="44" width="3" height="67" rx="1.5"/><rect fill="currentColor" x="122" y="63.5" width="3" height="28" rx="1.5"/><rect fill="currentColor" x="128" y="42" width="3" height="71" rx="1.5"/><rect fill="currentColor" x="134" y="28.5" width="3" height="98" rx="1.5"/><rect fill="currentColor" x="140" y="32.5" width="3" height="90" rx="1.5"/><rect fill="currentColor" x="146" y="52" width="3" height="51" rx="1.5"/><rect fill="currentColor" x="152" y="47" width="3" height="61" rx="1.5"/><rect fill="currentColor" x="158" y="28.5" width="3" height="98" rx="1.5"/><rect fill="currentColor" x="164" y="27" width="3" height="101" rx="1.5"/><rect fill="currentColor" x="170" y="43.5" width="3" height="68" rx="1.5"/><rect fill="currentColor" x="176" y="57" width="3" height="41" rx="1.5"/><rect fill="currentColor" x="182" y="36" width="3" height="83" rx="1.5"/><rect fill="currentColor" x="188" y="30" width="3" height="95" rx="1.5"/><rect fill="currentColor" x="194" y="40.5" width="3" height="74" rx="1.5"/><rect fill="currentColor" x="200" y="62" width="3" height="31" rx="1.5"/><rect fill="currentColor" x="206" y="48.5" width="3" height="58" rx="1.5"/><rect fill="currentColor" x="212" y="40" width="3" height="75" rx="1.5"/><rect fill="currentColor" x="218" y="45" width="3" height="65" rx="1.5"/><rect fill="currentColor" x="224" y="60" width="3" height="35" rx="1.5"/><rect fill="currentColor" x="230" y="61" width="3" height="33" rx="1.5"/><rect fill="currentColor" x="236" y="53.5" width="3" height="48" rx="1.5"/><rect fill="currentColor" x="242" y="55" width="3" height="45" rx="1.5"/><rect fill="currentColor" x="248" y="63" width="3" height="29" rx="1.5"/><rect fill="currentColor" x="254" y="70.5" width="3" height="14" rx="1.5"/><rect fill="currentColor" x="260" y="65.5" width="3" height="24" rx="1.5"/><rect fill="currentColor" x="266" y="66" width="3" height="23" rx="1.5"/><rect fill="currentColor" x="272" y="69.5" width="3" height="16" rx="1.5"/><rect fill="currentColor" x="278" y="73" width="3" height="9" rx="1.5"/><rect fill="currentColor" x="284" y="73" width="3" height="9" rx="1.5"/><rect fill="currentColor" x="290" y="73.5" width="3" height="8" rx="1.5"/><rect fill="currentColor" x="296" y="74.5" width="3" height="6" rx="1.5"/><rect fill="currentColor" x="302" y="75" width="3" height="5" rx="1.5"/><rect fill="currentColor" x="308" y="75" width="3" height="5" rx="1.5"/></svg>
+        <h3>Rift Lines</h3>
+        <p>Explore a prototype for comparing Turkish champion voice lines on pick and ban. The demo uses sample melodies.</p>
+        <a href="https://riftlines.ioridev.tech/">Explore Rift Lines <span>↗</span></a>
+        
+      </article>
     </section>
 
     <!-- Tech Stack Matrix -->
