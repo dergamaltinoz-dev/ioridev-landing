@@ -1,66 +1,100 @@
 <!doctype html>
-<html lang="tr"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İori Dev — Replik Legends</title>
-<meta name="description" content="İori Dev’in mobil uygulamaları ve oyunları. Replik Legends ile MLBB kahramanlarının repliklerini dinle.">
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İori Dev — Uygulamalar ve oyunlar</title>
+<meta name="description" content="İori Dev’in bağımsız mobil projeleri. Replik Legends, Astra AI, Rift Lines, Günce ve Cattinder.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#201d26;font:17px/1.5 Arial,sans-serif;--red:#a73619}::selection{background:#ffd08c;color:#241531}a,button{color:inherit;text-underline-offset:5px}button{background:none;border:0;cursor:pointer;font:inherit}a:hover,button:hover{color:var(--red)}:focus-visible{outline:3px solid #e8561b;outline-offset:5px}
-header,footer,main{width:min(90%,1320px);margin:auto}header,footer,nav,.links,.bar{display:flex;align-items:center;gap:24px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}header{padding:22px 0;border-bottom:2px solid}header a{text-decoration:none}nav{font-size:15px;font-weight:bold}
-.logo{font:bold 32px/1 Georgia;letter-spacing:-.04em}.logo i{color:var(--red)}#lang{border:1px solid;border-radius:50%;width:44px;height:44px}
-article{display:grid;grid-template-columns:42% 55%;gap:3%;align-items:center;padding:5vw 0}
-small,.bar,figcaption{font:bold 13px/1.4 'Courier New',monospace;letter-spacing:.06em;text-transform:uppercase}small{color:var(--red)}h1,h2,h3,p,figure{margin:0}h1{font:900 clamp(62px,7vw,96px)/.91 Arial;letter-spacing:-.04em;margin:27px 0}h1 em{font:italic 1.09em/.9 Georgia;color:var(--red)}p{max-width:39ch;line-height:1.6}.links{margin:28px 0 20px;font-size:16px;font-weight:bold;gap:20px}.cta{background:#201d26;color:white;text-decoration:none;padding:15px 22px;border-radius:6px}.cta:hover{background:var(--red);color:white}
-figure{min-width:0}.stage{position:relative;display:grid;place-items:center;aspect-ratio:1.19;background:#e4ddf5;overflow:hidden;isolation:isolate}
-.stage svg{position:absolute;width:100%;height:85%;color:#a799cc}
-.stage button{position:absolute;width:39%;padding:0;line-height:0;transition:transform .55s cubic-bezier(.16,1,.3,1);box-shadow:0 14px 24px #24193142;border-radius:5%;background:#211834;overflow:hidden}
-img{width:100%;aspect-ratio:165/296;display:block}
-[data-pos="0"]{z-index:2;transform:rotate(-3deg)}[data-pos="1"]{transform:translate(73%,6%) rotate(10deg) scale(.82)}[data-pos="2"]{transform:translate(-73%,1%) rotate(-13deg) scale(.82)}
-figcaption{display:flex;align-items:center;gap:10px;margin-top:12px}figcaption span{margin-right:auto}figcaption button,dialog button{border:1px solid;border-radius:50%;width:44px;height:44px;font:24px Arial}
-section{border-top:2px solid;padding:32px 0 70px}.bar{margin-bottom:30px}
-.row{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:25px 0;border-top:1px solid #aaa39c;gap:16px}h3{font:normal clamp(32px,4vw,60px)/1.15 Georgia;letter-spacing:-.035em}h3 i{color:var(--red)}.row a{display:inline-block;margin:10px 20px 0 0}footer{border-top:2px solid;padding:32px 0;font-size:15px}
-dialog{background:#201d26;border:0;padding:0;overflow:visible}dialog img{width:min(85vw,46vh);height:auto}dialog::backdrop{background:#120e1ce8}dialog button{position:absolute;right:-12px;top:-12px;background:white;color:black}
-@media(max-width:850px){article{grid-template-columns:1fr;gap:30px;padding:38px 0}h1 br{display:none}h1{font-size:clamp(40px,11.4vw,82px);margin:18px 0}p{max-width:58ch}.links{margin:22px 0 0}nav{gap:12px}header{gap:10px}.logo{font-size:27px}.row{grid-template-columns:1fr}figure{width:min(100%,560px);margin:auto}figcaption{font-size:11px}footer{gap:14px}}
-@media(max-width:520px){nav a:first-child{display:none}.links{font-size:14px;gap:14px}.cta{padding:15px}.bar{gap:10px}}
+*{box-sizing:border-box}body{margin:0;background:#101012;color:#faf9f6;font:16px/1.5 system-ui,sans-serif;--accent:#e1afff;color-scheme:dark}
+::selection{background:var(--accent);color:#111}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{text-underline-offset:5px;text-decoration:none}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header,main,footer{width:min(91%,1220px);margin:auto}
+header,footer,aside,.links,figcaption,.meta{display:flex;align-items:center;gap:24px}
+header,footer,aside{justify-content:space-between}
+header{padding:24px 0;font-size:15px}.wordmark{font:900 italic 34px Arial;letter-spacing:-.04em;margin-right:auto}.wordmark span{color:var(--accent)}
+#lang{border:1px solid #55555c;padding:7px 12px;border-radius:8px;font-weight:600}
+nav{display:flex;justify-content:space-between;gap:6px;padding:17px 0;border-block:1px solid #353539}
+nav button{display:flex;align-items:center;gap:13px;color:#c3c2c9;font-weight:600;font-size:clamp(14px,1.38vw,18px);position:relative;padding:5px 0}
+nav img,#icon{width:clamp(49px,5vw,72px);aspect-ratio:1;border-radius:24%;display:block}
+nav button[aria-pressed=true]{color:white}nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -18px;background:var(--accent);height:3px}
+article{display:grid;grid-template-columns:44% 52%;justify-content:space-between;align-items:center;padding:48px 0;min-height:525px}
+.meta{gap:14px;color:var(--accent);font-size:15px;font-weight:600}#icon{width:55px}
+h1{font:800 clamp(58px,6.7vw,96px)/.98 system-ui;letter-spacing:-.04em;margin:21px 0;text-wrap:balance}
+p{max-width:43ch;color:#c6c5ce;font-size:clamp(16px,1.35vw,19px);line-height:1.62;margin:0}
+.links{margin-top:30px;flex-wrap:wrap;font-size:15px;font-weight:650}.links a:first-child{background:var(--accent);color:#151218;border-radius:10px;padding:15px 21px}.links a:hover{text-decoration:underline}
+figure{margin:0;min-width:0}.stage{aspect-ratio:1.32;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 52% 110%,var(--accent),transparent 83%),color-mix(in srgb,var(--accent) 18%,#101014)}
+.stage button{position:absolute;width:37%;line-height:0;border-radius:6%;overflow:hidden;box-shadow:0 20px 45px #10071a88;transition:transform .48s cubic-bezier(.2,1,.25,1)}
+.stage button img{display:block;width:100%;aspect-ratio:165/296}
+[data-pos="0"]{z-index:2}[data-pos="1"]{transform:translate(80%,7%) rotate(9deg) scale(.86)}[data-pos="2"]{transform:translate(-80%,7%) rotate(-9deg) scale(.86)}
+#art{width:50%;border-radius:23%;transform:rotate(-9deg);filter:drop-shadow(0 22px 18px #10101266)}
+figcaption{margin-top:12px;gap:13px;color:#dedde2;font-size:14px}figcaption span{margin-right:auto}figcaption button,dialog button{border:1px solid #56545f;border-radius:50%;width:44px;height:44px;font:22px Arial}
+aside,footer{border-top:1px solid #353539;padding:26px 0}h2{margin:0;font-size:23px}aside span,footer{color:#b9b8c0;font-size:15px}
+dialog{padding:0;border:none;overflow:visible;background:transparent}dialog::backdrop{background:#09080bf2}dialog img{display:block;width:min(86vw,47vh);border-radius:14px}dialog button{position:absolute;top:-13px;right:-14px;background:white;color:#111}
+[hidden]{display:none!important}
+@media(max-width:950px){nav button{flex-direction:column;gap:9px;width:20%}nav img{width:58px}article{grid-template-columns:46% 51%;min-height:450px}h1{font-size:6.4vw}.links{gap:13px}figcaption{gap:8px}}
+@media(max-width:720px){header{gap:15px;padding:18px 0}.wordmark{font-size:27px}nav{gap:0}nav button{font-size:clamp(11px,2.85vw,14px);line-height:1.2}nav img{width:min(14vw,64px)}article{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:30px 0}h1{font-size:clamp(38px,10vw,64px);margin:12px 0 16px}#icon{display:none}p{font-size:16px}.links{margin-top:20px;font-size:14px;gap:16px}.links a:first-child{padding:13px 15px}aside,footer{gap:8px;flex-wrap:wrap}footer{font-size:13px}figcaption{font-size:13px}.stage{aspect-ratio:1.18}.stage button{width:41%}}
 @media(prefers-reduced-motion:reduce){.stage button{transition:none}}
-</style>
-<header><a class="logo" href="#">İori <i>Dev</i></a><nav><a href="#products" data-en="Projects">Projeler</a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></nav></header>
-<main>
-<article><div><small data-en="Available now · Android">Yayında · Android</small>
-<h1>Replik <br><em>Legends</em></h1>
-<p data-en="How does your favorite Mobile Legends hero sound in Japanese? Pick a skin, switch voice languages and save the lines you want to hear again.">En sevdiğin Mobile Legends kahramanı Japonca nasıl konuşuyor? Bir kostüm seç, seslendirme dilini değiştir ve tekrar dinlemek istediğin replikleri favorilerine ekle.</p>
-<div class="links"><a class="cta" href="https://play.google.com/store/apps/details?id=com.sahsori.repliklegends" data-en="Get it on Google Play ↗">Google Play’den indir ↗</a><a href="https://repliklegends.ioridev.tech/" data-en="App details">Uygulamayı tanı</a></div></div>
-<figure><div class="stage"><svg aria-hidden="true" viewBox="0 0 600 400" preserveAspectRatio="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M0 190v20"/><path d="M6 152v96"/><path d="M12 117v166"/><path d="M18 85v230"/><path d="M24 61v278"/><path d="M30 43v314"/><path d="M36 34v332"/><path d="M42 33v334"/><path d="M48 41v318"/><path d="M54 55v290"/><path d="M60 75v250"/><path d="M66 99v202"/><path d="M72 124v152"/><path d="M78 149v102"/><path d="M84 172v56"/><path d="M90 189v22"/><path d="M96 176v48"/><path d="M102 168v64"/><path d="M108 166v68"/><path d="M114 170v60"/><path d="M120 179v42"/><path d="M126 189v22"/><path d="M132 176v48"/><path d="M138 162v76"/><path d="M144 151v98"/><path d="M150 143v114"/><path d="M156 141v118"/><path d="M162 144v112"/><path d="M168 154v92"/><path d="M174 170v60"/><path d="M180 188v24"/><path d="M186 162v76"/><path d="M192 133v134"/><path d="M198 104v192"/><path d="M204 76v248"/><path d="M210 51v298"/><path d="M216 33v334"/><path d="M222 21v358"/><path d="M228 17v366"/><path d="M234 22v356"/><path d="M240 36v328"/><path d="M246 58v284"/><path d="M252 87v226"/><path d="M258 120v160"/><path d="M264 157v86"/><path d="M270 186v28"/><path d="M276 150v100"/><path d="M282 117v166"/><path d="M288 91v218"/><path d="M294 71v258"/><path d="M300 59v282"/><path d="M306 55v290"/><path d="M312 58v284"/><path d="M318 69v262"/><path d="M324 85v230"/><path d="M330 104v192"/><path d="M336 126v148"/><path d="M342 147v106"/><path d="M348 166v68"/><path d="M354 181v38"/><path d="M360 189v22"/><path d="M366 184v32"/><path d="M372 185v30"/><path d="M378 189v22"/><path d="M384 178v44"/><path d="M390 164v72"/><path d="M396 149v102"/><path d="M402 134v132"/><path d="M408 122v156"/><path d="M414 114v172"/><path d="M420 111v178"/><path d="M426 115v170"/><path d="M432 126v148"/><path d="M438 144v112"/><path d="M444 167v66"/><path d="M450 184v32"/><path d="M456 152v96"/><path d="M462 119v162"/><path d="M468 87v226"/><path d="M474 58v284"/><path d="M480 35v330"/><path d="M486 18v364"/><path d="M492 10v380"/><path d="M498 10v380"/><path d="M504 20v360"/><path d="M510 38v324"/><path d="M516 63v274"/><path d="M522 93v214"/><path d="M528 128v144"/><path d="M534 163v74"/><path d="M540 182v36"/><path d="M546 150v100"/><path d="M552 123v154"/><path d="M558 102v196"/><path d="M564 88v224"/><path d="M570 82v236"/><path d="M576 83v234"/><path d="M582 91v218"/><path d="M588 103v194"/><path d="M594 119v162"/><path d="M600 137v126"/></svg>
-<button data-pos="0"><img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/StaBnwEQn0mxg_xWA3zNh10Vjcu1XqXBgQ-YsgILV8Oa3fns7pAL7jaeKMB3ywI2Ut-zK43V8GkuNQR9DM2cJQ=w526-h296-rw" srcset="https://play-lh.googleusercontent.com/StaBnwEQn0mxg_xWA3zNh10Vjcu1XqXBgQ-YsgILV8Oa3fns7pAL7jaeKMB3ywI2Ut-zK43V8GkuNQR9DM2cJQ=w800-h1440-rw 1x" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="Replik Legends 1"></button>
-<button data-pos="1"><img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/FgSr4d8GR46y-pPzck8DmC7YXHJiuKLEiNu7x7EWRhk6GWAYcxKoOo7DgQ2QQEqFYUg5w7NgZOaFn1W5nPK1=w526-h296-rw" srcset="https://play-lh.googleusercontent.com/FgSr4d8GR46y-pPzck8DmC7YXHJiuKLEiNu7x7EWRhk6GWAYcxKoOo7DgQ2QQEqFYUg5w7NgZOaFn1W5nPK1=w800-h1440-rw 1x" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="Replik Legends 2"></button>
-<button data-pos="2"><img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/SQI2giVwV9KAs3pq574p8ZEOHicKqU1K4CSBdkb8knnxOYFVq4nMZFHgvTdFzuzE6z_1hu3KgGKfKOy8kh6Mrv8=w526-h296-rw" srcset="https://play-lh.googleusercontent.com/SQI2giVwV9KAs3pq574p8ZEOHicKqU1K4CSBdkb8knnxOYFVq4nMZFHgvTdFzuzE6z_1hu3KgGKfKOy8kh6Mrv8=w800-h1440-rw 1x" onerror="this.onerror=null;this.removeAttribute('srcset')" alt="Replik Legends 3"></button>
-</div><figcaption><span data-en="Google Play images">Mağaza görselleri</span><output aria-live="polite">01 / 03</output><button id="prev">←</button><button id="next">→</button></figcaption></figure></article>
-<section id="products"><div class="bar"><h2 data-en="In development">Geliştiriyorum</h2><span data-en="Unreleased">Henüz yayımlanmadı</span></div>
-<div class="row"><h3><i>04</i> <span data-en="apps">uygulama</span></h3><div><p data-en="Two projects you can explore before release">Yayımdan önce inceleyebileceğin iki proje</p><a href="https://astralai.ioridev.tech/">Astral AI ↗</a><a href="https://riftlines.ioridev.tech/">Rift Lines ↗</a></div></div>
-<div class="row"><h3><i>02</i> <span data-en="games">oyun</span></h3><p data-en="I’m working on two games. Neither is available to download yet.">İki oyun üzerinde çalışıyorum. Henüz ikisi de indirilemiyor.</p></div></section>
+</style></head>
+<body>
+<header><a class="wordmark" href="#replik">İori<span>Dev</span></a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></header>
+<main><nav aria-label="Uygulamalar"></nav>
+<article><div aria-live="polite"><div class="meta"><img id="icon" alt=""><span id="status"></span></div>
+<h1></h1><p></p><div class="links"></div></div>
+<figure><div class="stage"><img id="art" alt="" hidden>
+<button data-pos="0"><img alt="Replik Legends 1" src="https://play-lh.googleusercontent.com/StaBnwEQn0mxg_xWA3zNh10Vjcu1XqXBgQ-YsgILV8Oa3fns7pAL7jaeKMB3ywI2Ut-zK43V8GkuNQR9DM2cJQ=w800-h1440-rw" referrerpolicy="no-referrer"></button>
+<button data-pos="1"><img alt="Replik Legends 2" src="https://play-lh.googleusercontent.com/FgSr4d8GR46y-pPzck8DmC7YXHJiuKLEiNu7x7EWRhk6GWAYcxKoOo7DgQ2QQEqFYUg5w7NgZOaFn1W5nPK1=w800-h1440-rw" referrerpolicy="no-referrer"></button>
+<button data-pos="2"><img alt="Replik Legends 3" src="https://play-lh.googleusercontent.com/SQI2giVwV9KAs3pq574p8ZEOHicKqU1K4CSBdkb8knnxOYFVq4nMZFHgvTdFzuzE6z_1hu3KgGKfKOy8kh6Mrv8=w800-h1440-rw" referrerpolicy="no-referrer"></button>
+</div><figcaption><span data-en="Store gallery">Mağaza görselleri</span><output aria-live="polite"></output><button id="prev">←</button><button id="next">→</button></figcaption></figure>
+</article>
+<aside><h2 data-en="Two games in development">İki oyun geliştiriyorum</h2><span data-en="Neither game has been released yet.">İkisi de henüz yayımlanmadı.</span></aside>
 </main>
-<footer><b>© 2026 İori Dev</b><a href="https://github.com/dergamaltinoz-dev">GitHub ↗</a><a href="mailto:contact@ioridev.tech">contact@ioridev.tech</a></footer>
+<footer><span>© 2026 İori Dev</span><a href="https://github.com/dergamaltinoz-dev">GitHub ↗</a><a href="mailto:contact@ioridev.tech">contact@ioridev.tech</a></footer>
 <dialog><button aria-label="Kapat / Close">×</button><img alt="Replik Legends"></dialog>
 <script>
-const shots=[...document.querySelectorAll('.stage button')],modal=document.querySelector('dialog'),langBtn=document.querySelector('#lang'),prevBtn=document.querySelector('#prev'),nextBtn=document.querySelector('#next');
-let current=0,en=!navigator.language.startsWith('tr');
+const projects=[
+['replik','Replik Legends','rl.png','#ddaaff','Mobile Legends kahramanlarının ve kostümlerinin repliklerini dinle. Aynı repliği farklı dillerde karşılaştır, favorilerine ekle veya telefonuna indir.','Listen to Mobile Legends hero and skin voice lines. Compare languages, save your favorites or download clips to your phone.','https://repliklegends.ioridev.tech/'],
+['astra','Astra AI','astra.png','#f1cf9d','Oyun karakterleri ve hikâyeleri hakkında sorular sorabileceğin bir yapay zekâ uygulaması.','An AI app for asking questions about game characters and the stories behind them.','https://astralai.ioridev.tech/'],
+['rift','Rift Lines','rift.svg','#ebc27b','League of Legends şampiyonlarının seçim ve yasaklama repliklerini farklı dillerde bir araya getiriyorum. Prototipte örnek sesler kullanılıyor.','A multilingual collection of League of Legends champion pick and ban lines. The prototype uses sample audio.','https://riftlines.ioridev.tech/'],
+['gunce','Günce','gunce.png','#91e3cd','Gününü yazabileceğin, eski notlarına dönebileceğin ve kayıtlarını biyometrik kilitle koruyabileceğin kişisel bir günlük.','A personal journal for writing about your day, revisiting past entries and keeping them private with a biometric lock.'],
+['cattinder','Cattinder','cat.png','#ffab95','Sokak hayvanları için geliştirdiğim bir uygulama. Cattinder şimdilik projenin çalışma adı.','An app for street animals. Cattinder is the working title while I develop it.']
+];
+const $=s=>document.querySelector(s),shots=[...document.querySelectorAll('.stage button')];
+let en=!navigator.language.startsWith('tr'),current=0;
+const tr=(a,b)=>en?b:a;
+const buttons=projects.map(([id,name,img])=>{
+ const b=document.createElement('button');b.innerHTML='<img alt="" src="'+img+'"><span>'+name+'</span>';b.onclick=()=>location.hash=id;$('nav').append(b);return b
+});
 function show(n){
  current=(n+3)%3;
  shots.forEach((el,i)=>{
  el.dataset.pos=(i-current+3)%3;
- el.setAttribute('aria-label',(i===current?(en?'Enlarge image ':'Görseli büyüt '):(en?'Show image ':'Görseli göster '))+(i+1));
+ el.setAttribute('aria-label',(i===current?tr('Büyüt ','Enlarge '):tr('Görsel ','Image '))+(i+1))
  });
- document.querySelector('output').textContent='0'+(current+1)+' / 03';
+ $('output').textContent='0'+(current+1)+' / 03'
 }
-function translate(){
+function render(){
+ const i=Math.max(0,projects.findIndex(a=>a[0]===location.hash.slice(1)));
+ const [id,name,img,color,desc,english,url]=projects[i];
  document.documentElement.lang=en?'en':'tr';
- document.querySelectorAll('[data-en]').forEach(el=>{el.dataset.tr??=el.textContent;el.textContent=en?el.dataset.en:el.dataset.tr});
- langBtn.textContent=en?'TR':'EN';
- prevBtn.setAttribute('aria-label',en?'Previous':'Önceki');
- nextBtn.setAttribute('aria-label',en?'Next':'Sonraki');show(current)
+ document.title='İori Dev — '+name;
+ document.body.style.setProperty('--accent',color);
+ $('nav').ariaLabel=tr('Uygulamalar','Apps');
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.tr??=e.textContent;e.textContent=tr(e.dataset.tr,e.dataset.en)});
+ $('#lang').textContent=tr('EN','TR');
+ $('#status').textContent=i?tr('Geliştirme aşamasında','In development'):tr('Google Play’de yayında','Available on Google Play');
+ $('h1').textContent=name;$('p').textContent=tr(desc,english);
+ $('#icon').src=img;$('#icon').hidden=!!i;
+ $('#art').hidden=!i;if(i)$('#art').src=img;
+ $('figcaption').hidden=!!i;shots.forEach(b=>b.hidden=!!i);show(current);
+ $('#prev').ariaLabel=tr('Önceki','Previous');$('#next').ariaLabel=tr('Sonraki','Next');
+ const links=$('.links');links.replaceChildren();links.hidden=!url;
+ function link(href,title){const a=document.createElement('a');a.href=href;a.textContent=title+' ↗';links.append(a)}
+ if(!i)link('https://play.google.com/store/apps/details?id=com.sahsori.repliklegends',tr('Google Play’den indir','Get it on Google Play'));
+ if(url)link(url,i===2?tr('Prototipi aç','Open prototype'):tr('Projeyi incele','View project'))
 }
-langBtn.onclick=()=>{en=!en;translate()};
-shots.forEach((el,i)=>{el.onclick=()=>{if(i!==current)return show(i);modal.querySelector('img').src=el.firstElementChild.currentSrc || el.firstElementChild.src;modal.showModal()}});
-modal.onclick=()=>modal.close();
-prevBtn.onclick=()=>show(current-1);nextBtn.onclick=()=>show(current+1);
-document.querySelector('figure').onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
-translate()
-</script></html>
+$('#lang').onclick=()=>{en=!en;render()};
+shots.forEach((el,i)=>el.onclick=()=>{if(i!==current)return show(i);$('dialog img').src=el.firstElementChild.src;$('dialog').showModal()});
+$('dialog').onclick=()=>$('dialog').close();
+$('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show(current+1);
+$('figure').onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
+window.onhashchange=render;render()
+</script></body></html>
