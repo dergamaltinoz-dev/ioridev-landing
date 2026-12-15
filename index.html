@@ -9,7 +9,7 @@
 header,main,footer{width:min(91%,1220px);margin:auto}
 header,footer,aside,.links,figcaption,.meta{display:flex;align-items:center;gap:24px}
 header,footer,aside{justify-content:space-between}
-header{padding:24px 0;font-size:15px}.wordmark{font:900 italic 34px Arial;letter-spacing:-.04em;margin-right:auto}.wordmark span{color:var(--accent)}
+header{padding:24px 0;font-size:15px}.wordmark{width:105px;aspect-ratio:1.85;position:relative;overflow:hidden;margin-right:auto;flex:none;mix-blend-mode:screen}.wordmark img{position:absolute;width:126%;height:auto;left:49%;top:51%;transform:translate(-50%,-50%);filter:invert(1) contrast(1.12)}
 #lang{border:1px solid #55555c;padding:7px 12px;border-radius:8px;font-weight:600}
 nav{display:flex;justify-content:space-between;gap:6px;padding:17px 0;border-block:1px solid #353539}
 nav button{display:flex;align-items:center;gap:13px;color:#c3c2c9;font-weight:600;font-size:clamp(14px,1.38vw,18px);position:relative;padding:5px 0}
@@ -30,7 +30,7 @@ aside,footer{border-top:1px solid #353539;padding:26px 0}h2{margin:0;font-size:2
 dialog{padding:0;border:none;overflow:visible;background:transparent}dialog::backdrop{background:#09080bf2}dialog img{display:block;width:min(86vw,47vh);border-radius:14px}dialog button{position:absolute;top:-13px;right:-14px;background:white;color:#111}
 [hidden]{display:none!important}
 @media(max-width:950px){nav button{flex-direction:column;gap:9px;width:20%}nav img{width:58px}article{grid-template-columns:46% 51%;min-height:450px}h1{font-size:6.4vw}.links{gap:13px}figcaption{gap:8px}}
-@media(max-width:720px){header{gap:15px;padding:18px 0}.wordmark{font-size:27px}nav{gap:0}nav button{font-size:clamp(11px,2.85vw,14px);line-height:1.2}nav img{width:min(14vw,64px)}article{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:30px 0}h1{font-size:clamp(38px,10vw,64px);margin:12px 0 16px}#icon{display:none}p{font-size:16px}.links{margin-top:20px;font-size:14px;gap:16px}.links a:first-child{padding:13px 15px}aside,footer{gap:8px;flex-wrap:wrap}footer{font-size:13px}figcaption{font-size:13px}.stage{aspect-ratio:1.18}.stage button{width:41%}}
+@media(max-width:720px){header{gap:15px;padding:18px 0}.wordmark{width:clamp(62px,20vw,86px)}nav{gap:0}nav button{font-size:clamp(11px,2.85vw,14px);line-height:1.2}nav img{width:min(14vw,64px)}article{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:30px 0}h1{font-size:clamp(38px,10vw,64px);margin:12px 0 16px}#icon{display:none}p{font-size:16px}.links{margin-top:20px;font-size:14px;gap:16px}.links a:first-child{padding:13px 15px}aside,footer{gap:8px;flex-wrap:wrap}footer{font-size:13px}figcaption{font-size:13px}.stage{aspect-ratio:1.18}.stage button{width:41%}}
 @media(prefers-reduced-motion:reduce){.stage button{transition:none}}
 
 #games{border-top:1px solid #353539;padding:26px 0 36px}
@@ -47,7 +47,7 @@ article.game .stage{aspect-ratio:1.2}
 @media(max-width:760px){.games{grid-template-columns:1fr;gap:14px}.games button{padding:12px;gap:14px}}
 </style></head>
 <body>
-<header><a class="wordmark" href="#replik">İori<span>Dev</span></a><a data-en="Games" href="#games">Oyunlar</a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></header>
+<header><a class="wordmark" href="#replik"><img src="https://play-lh.googleusercontent.com/yOUjM1YEelIh80PvBXfBsuDRbWPEuxjwFVLsrwevMs0qiPAHGxAIbLROOJYifn8bdQ=s512" width="512" height="512" referrerpolicy="no-referrer" alt="İori"></a><a data-en="Games" href="#games">Oyunlar</a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></header>
 <main><nav aria-label="Uygulamalar"></nav>
 <article><div aria-live="polite"><div class="meta"><img id="icon" alt=""><span id="status"></span></div>
 <h1></h1><p></p><div class="links"></div></div>
