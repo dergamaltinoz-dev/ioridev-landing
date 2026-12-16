@@ -2,7 +2,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İori Dev — Uygulamalar ve oyunlar</title>
-<meta name="description" content="İori Dev’in bağımsız mobil projeleri. Replik Legends, Astra AI, Rift Lines, Günce ve PatiEşleşme.">
+<meta name="description" content="İori Dev’in bağımsız mobil projeleri. Replik Legends, Astra AI, Rift Lines, Günce ve Patidaş.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101012;color:#faf9f6;font:16px/1.5 system-ui,sans-serif;--accent:#e1afff;color-scheme:dark}
 ::selection{background:var(--accent);color:#111}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{text-underline-offset:5px;text-decoration:none}a:hover,button:hover{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
@@ -60,6 +60,10 @@ dialog img{width:auto;height:auto;max-width:88vw;max-height:88dvh}
 .pati .stage button{background:#fffaf5;border-color:#f9ceae}
 @media(min-width:721px){.pati h1{font-size:min(5.7vw,76px)}}
 @media(max-width:540px){nav button:last-child span{max-width:100%}nav button:last-child{font-size:2.5vw}}
+/* Display the current brand on the prototype's discovery header. */
+.brand-label{display:none}
+img[src$="pati-discover.webp"] + .brand-label{display:block;position:absolute;pointer-events:none;left:14%;width:29%;top:1.5%;height:4.2%;background:#fffaf6;color:#201b16;container-type:inline-size;text-align:left}
+.brand-label b{display:block;padding-left:5%;font:700 15cqw/31cqw system-ui;letter-spacing:-.025em}
 </style></head>
 <body>
 <header><a class="wordmark" href="#replik"><img src="https://play-lh.googleusercontent.com/yOUjM1YEelIh80PvBXfBsuDRbWPEuxjwFVLsrwevMs0qiPAHGxAIbLROOJYifn8bdQ=s512" width="512" height="512" referrerpolicy="no-referrer" alt="İori"></a><a data-en="Games" href="#games">Oyunlar</a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></header>
@@ -82,7 +86,7 @@ const projects=[
 ['astra','Astra AI','astra.png','#f1cf9d','Ayın hangi evrede olduğunu gör, burcuna özel günlük yorumu oku. Tarot Tapınağı’nda günün kartını çek veya aşk ve kariyer gibi konular için üç kartlık bir açılım seç.','Check the current moon phase and read your daily horoscope. In the Tarot Temple, draw a card for the day or choose a three-card spread for love or career.',null],
 ['rift','Rift Lines','rift-lines-3d.png','#ebc27b','League of Legends şampiyonlarının seçim ve yasaklama repliklerini farklı dillerde bir araya getiriyorum. Prototipte örnek sesler kullanılıyor.','A multilingual collection of League of Legends champion pick and ban lines. The prototype uses sample audio.','https://riftlines.ioridev.tech/'],
 ['gunce','Günce','gunce-leaf.webp','#94bfac','Gününü yaz, ruh hâlini seç ve notlarını etiketle. Eski kayıtlarını kelime veya etiketle bul. Takvimde hangi günler yazdığını ve zaman içinde nasıl hissettiğini gör.','Write about your day, choose a mood and tag your entries. Find past entries by keyword or tag. Use the calendar and mood breakdown to look back on your writing habits and how you felt.'],
-['patieslesme','PatiEşleşme','cat.png','#ffab7e','Geçici ya da kalıcı yuva arayan kedi ve köpekleri keşfet. Haritada mama noktalarını ve acil yardım çağrılarını gör. Sahiplenme başvurularını takip et, gönüllülerle mesajlaş.','Meet cats and dogs looking for foster or permanent homes. Find feeding stations and urgent requests for help on the map. Track adoption applications and chat with volunteers.'],
+['patidas','Patidaş','cat.png','#ffab7e','Geçici ya da kalıcı yuva arayan kedi ve köpekleri keşfet. Haritada mama noktalarını ve acil yardım çağrılarını gör. Sahiplenme başvurularını takip et, gönüllülerle mesajlaş.','Meet cats and dogs looking for foster or permanent homes. Find feeding stations and urgent requests for help on the map. Track adoption applications and chat with volunteers.'],
 ['block-rogue-blast','Block Rogue Blast','block-rogue-blast.png','#c6fa52','Renkli bloklar üzerine kurulu bir bulmaca oyunu. İlk sürüm üzerinde çalışıyorum.','A puzzle game built around colorful blocks. The first version is in development.'],
 ['last-trace','LAST TRACE','last-trace.png','#70f2ec','İlk turda izini çiz, ikinci turda kendi izini takip et. Şehrin üzerinde hızlanırken engelleri aşmak için zıpla ve rayın altına geç.','Leave a trail on your first run and follow it on your second. Jump over obstacles and flip beneath the rail as you skate above the city.']
 ];
@@ -93,13 +97,16 @@ const buttons=projects.map(([id,name,img],i)=>{
  const b=document.createElement('button');b.innerHTML='<img alt="" src="'+img+'"><span>'+name+'</span>';if(i>=5)b.innerHTML='<img alt="" src="'+img+'"><span><strong>'+name+'</strong><small data-en="In development">Geliştirme aşamasında</small></span>';
  b.onclick=()=>{location.hash=id;if(i>=5)window.scrollTo(0,0)};$(i>=5?'.games':'nav').append(b);return b
 });
+for(const img of [shots[0].firstElementChild,$('dialog img')]){
+ img.insertAdjacentHTML('afterend','<span class="brand-label" aria-hidden="true"><b>Patidaş</b></span>')
+}
 const storeImages=shots.map(b=>b.firstElementChild.getAttribute('src'));
 const astraImages=[
  ['astra-tarot.webp','Tarot açılımları','Tarot spreads'],
  ['astra-card.webp','Günün tarot kartı','Daily tarot card'],
  ['astra-moon.webp','Ay evresi ve burç yorumu','Moon phase and horoscope']
 ];
-const galleries={astra:astraImages,patieslesme:[
+const galleries={astra:astraImages,patidas:[
  ['pati-discover.webp','Yuva arayan dostlar','Pets looking for homes'],
  ['pati-map.webp','Besleme ve acil yardım','Feeding and emergency map'],
  ['pati-matches.webp','Eşleşmeler ve mesajlar','Matches and messages']
@@ -119,7 +126,7 @@ function show(n){
  $('output').textContent='0'+(current+1)+' / 03'
 }
 function render(){
- if(location.hash==='#cattinder')history.replaceState(null,'','#patieslesme');
+ if(['#cattinder','#patieslesme'].includes(location.hash))history.replaceState(null,'','#patidas');
  const i=Math.max(0,projects.findIndex(a=>a[0]===location.hash.slice(1)));
  const [id,name,img,color,desc,english,url]=projects[i];
  document.documentElement.lang=en?'en':'tr';
@@ -136,7 +143,7 @@ function render(){
  if(selected!==id){current=0;$('dialog').close()}
  selected=id;
  $('article').classList.toggle('screens',!!screens);
- $('article').classList.toggle('pati',id==='patieslesme');
+ $('article').classList.toggle('pati',id==='patidas');
  $('article').classList.toggle('gunce',id==='gunce');
  $('#icon').src=img;$('#icon').hidden=!gallery;
  $('#art').hidden=gallery;if(!gallery)$('#art').src=img;
