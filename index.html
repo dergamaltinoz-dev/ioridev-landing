@@ -88,13 +88,13 @@ const projects=[
 ['gunce','Günce','gunce-leaf.webp','#94bfac','Gününü yaz, ruh hâlini seç ve notlarını etiketle. Eski kayıtlarını kelime veya etiketle bul. Takvimde hangi günler yazdığını ve zaman içinde nasıl hissettiğini gör.','Write about your day, choose a mood and tag your entries. Find past entries by keyword or tag. Use the calendar and mood breakdown to look back on your writing habits and how you felt.'],
 ['patidas','Patidaş','cat.png','#ffab7e','Geçici ya da kalıcı yuva arayan kedi ve köpekleri keşfet. Haritada mama noktalarını ve acil yardım çağrılarını gör. Sahiplenme başvurularını takip et, gönüllülerle mesajlaş.','Meet cats and dogs looking for foster or permanent homes. Find feeding stations and urgent requests for help on the map. Track adoption applications and chat with volunteers.'],
 ['block-rogue-blast','Block Rogue Blast','block-rogue-blast.png','#c6fa52','Renkli bloklar üzerine kurulu bir bulmaca oyunu. İlk sürüm üzerinde çalışıyorum.','A puzzle game built around colorful blocks. The first version is in development.'],
-['last-trace','LAST TRACE','last-trace.png','#70f2ec','İlk turda izini çiz, ikinci turda kendi izini takip et. Şehrin üzerinde hızlanırken engelleri aşmak için zıpla ve rayın altına geç.','Leave a trail on your first run and follow it on your second. Jump over obstacles and flip beneath the rail as you skate above the city.']
+['last-trace','LAST TRACE','last-trace.png','#70f2ec','İlk turda izini çiz, ikinci turda kendi izini takip et. Şehrin üzerinde hızlanırken engelleri aşmak için zıpla ve rayın altına geç.','Leave a trail on your first run and follow it on your second. Jump over obstacles and flip beneath the rail as you skate above the city.','/games/last-trace/']
 ];
 const $=s=>document.querySelector(s),shots=[...document.querySelectorAll('.stage button')];
 let en=!navigator.language.startsWith('tr'),current=0;
 const tr=(a,b)=>en?b:a;
 const buttons=projects.map(([id,name,img],i)=>{
- const b=document.createElement('button');b.innerHTML='<img alt="" src="'+img+'"><span>'+name+'</span>';if(i>=5)b.innerHTML='<img alt="" src="'+img+'"><span><strong>'+name+'</strong><small data-en="In development">Geliştirme aşamasında</small></span>';
+ const b=document.createElement('button');b.innerHTML='<img alt="" src="'+img+'"><span>'+name+'</span>';if(i>=5)b.innerHTML='<img alt="" src="'+img+'"><span><strong>'+name+'</strong>'+(id==='last-trace'?'<small data-en="Playable PC demo">Oynanabilir PC demosu</small>':'<small data-en="In development">Geliştirme aşamasında</small>')+'</span>';
  b.onclick=()=>{location.hash=id;if(i>=5)window.scrollTo(0,0)};$(i>=5?'.games':'nav').append(b);return b
 });
 for(const img of [shots[0].firstElementChild,$('dialog img')]){
@@ -137,7 +137,7 @@ function render(){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  document.querySelectorAll('[data-en]').forEach(e=>{e.dataset.tr??=e.textContent;e.textContent=tr(e.dataset.tr,e.dataset.en)});
  $('#lang').textContent=tr('EN','TR');
- $('#status').textContent=i?tr('Geliştirme aşamasında','In development'):tr('Google Play’de yayında','Available on Google Play');
+ $('#status').textContent=id==='last-trace'?tr('PC prototipi · Klavye ile oynanır','PC prototype · Keyboard controls'):i?tr('Geliştirme aşamasında','In development'):tr('Google Play’de yayında','Available on Google Play');
  $('h1').textContent=name;$('p').textContent=tr(desc,english);
  const screens=galleries[id],gallery=!!screens||id==='replik';
  if(selected!==id){current=0;$('dialog').close()}
@@ -165,7 +165,9 @@ function render(){
    open.onclick=()=>shots[current].click();links.append(open)
  }
  if(!i)link('https://play.google.com/store/apps/details?id=com.sahsori.repliklegends',tr('Google Play’den indir','Get it on Google Play'));
- if(url)link(url,i===2?tr('Prototipi aç','Open prototype'):tr('Projeyi incele','View project'))
+ if(id==='last-trace'){
+   const play=document.createElement('a');play.href=url;play.target='_blank';play.rel='noopener';play.textContent=tr('PC’de Oyna','Play on PC');links.append(play)
+ }else if(url)link(url,i===2?tr('Prototipi aç','Open prototype'):tr('Projeyi incele','View project'))
 }
 $('#lang').onclick=()=>{en=!en;render()};
 shots.forEach((el,i)=>el.onclick=()=>{if(i!==current)return show(i);$('dialog img').alt=el.firstElementChild.alt;$('dialog img').src=el.firstElementChild.src;$('dialog').showModal()});
