@@ -19,7 +19,7 @@ article{display:grid;grid-template-columns:44% 52%;justify-content:space-between
 .meta{gap:14px;color:var(--accent);font-size:15px;font-weight:600}#icon{width:55px}
 h1{font:800 clamp(58px,6.7vw,96px)/.98 system-ui;letter-spacing:-.04em;margin:21px 0;text-wrap:balance}
 p{max-width:43ch;color:#c6c5ce;font-size:clamp(16px,1.35vw,19px);line-height:1.62;margin:0}
-.links{margin-top:30px;flex-wrap:wrap;font-size:15px;font-weight:650}.links a:first-child{background:var(--accent);color:#151218;border-radius:10px;padding:15px 21px}.links a:hover{text-decoration:underline}
+.links{margin-top:30px;flex-wrap:wrap;font-size:15px;font-weight:650}.links a:first-child,.links button{background:var(--accent);color:#151218;border-radius:10px;padding:15px 21px}.links a:hover,.links button:hover{text-decoration:underline}
 figure{margin:0;min-width:0}.stage{aspect-ratio:1.32;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 52% 110%,var(--accent),transparent 83%),color-mix(in srgb,var(--accent) 18%,#101014)}
 .stage button{position:absolute;width:37%;line-height:0;border-radius:6%;overflow:hidden;box-shadow:0 20px 45px #10071a88;transition:transform .48s cubic-bezier(.2,1,.25,1)}
 .stage button img{display:block;width:100%;aspect-ratio:165/296}
@@ -45,6 +45,15 @@ dialog{padding:0;border:none;overflow:visible;background:transparent}dialog::bac
 article.game #art{width:100%;height:100%;position:absolute;object-fit:cover;transform:none;border-radius:0;filter:none}
 article.game .stage{aspect-ratio:1.2}
 @media(max-width:760px){.games{grid-template-columns:1fr;gap:14px}.games button{padding:12px;gap:14px}}
+.astra .stage{background:radial-gradient(ellipse at 45% 90%,#907550,#41374b 60%,#292531)}
+.astra .stage button{width:32%;border:1px solid #817463;background:#151518}
+.astra .stage button img{aspect-ratio:691/1480;object-fit:contain}
+.astra [data-pos="1"]{transform:translate(94%,5%) rotate(7deg) scale(.86)}
+.astra [data-pos="2"]{transform:translate(-94%,5%) rotate(-7deg) scale(.86)}
+.astra .stage button:focus-visible{outline-offset:1px}
+dialog img{width:auto;height:auto;max-width:88vw;max-height:88dvh}
+@media(max-width:720px){.astra .stage{aspect-ratio:1.08}.astra .stage button{width:35%}}
+@media(max-width:420px){.astra figcaption{gap:6px}.astra figcaption span{font-size:12px}}
 </style></head>
 <body>
 <header><a class="wordmark" href="#replik"><img src="https://play-lh.googleusercontent.com/yOUjM1YEelIh80PvBXfBsuDRbWPEuxjwFVLsrwevMs0qiPAHGxAIbLROOJYifn8bdQ=s512" width="512" height="512" referrerpolicy="no-referrer" alt="İori"></a><a data-en="Games" href="#games">Oyunlar</a><a href="mailto:contact@ioridev.tech" data-en="Contact ↗">İletişim ↗</a><button id="lang">EN</button></header>
@@ -64,7 +73,7 @@ article.game .stage{aspect-ratio:1.2}
 <script>
 const projects=[
 ['replik','Replik Legends','rl.png','#ddaaff','Mobile Legends kahramanlarının ve kostümlerinin repliklerini dinle. Aynı repliği farklı dillerde karşılaştır, favorilerine ekle veya telefonuna indir.','Listen to Mobile Legends hero and skin voice lines. Compare languages, save your favorites or download clips to your phone.','https://repliklegends.ioridev.tech/'],
-['astra','Astra AI','astra.png','#f1cf9d','Oyun karakterleri ve hikâyeleri hakkında sorular sorabileceğin bir yapay zekâ uygulaması.','An AI app for asking questions about game characters and the stories behind them.','https://astralai.ioridev.tech/'],
+['astra','Astra AI','astra.png','#f1cf9d','Ayın hangi evrede olduğunu gör, burcuna özel günlük yorumu oku. Tarot Tapınağı’nda günün kartını çek veya aşk ve kariyer gibi konular için üç kartlık bir açılım seç.','Check the current moon phase and read your daily horoscope. In the Tarot Temple, draw a card for the day or choose a three-card spread for love or career.',null],
 ['rift','Rift Lines','rift-lines-3d.png','#ebc27b','League of Legends şampiyonlarının seçim ve yasaklama repliklerini farklı dillerde bir araya getiriyorum. Prototipte örnek sesler kullanılıyor.','A multilingual collection of League of Legends champion pick and ban lines. The prototype uses sample audio.','https://riftlines.ioridev.tech/'],
 ['gunce','Günce','gunce.png','#91e3cd','Gününü yazabileceğin, eski notlarına dönebileceğin ve kayıtlarını biyometrik kilitle koruyabileceğin kişisel bir günlük.','A personal journal for writing about your day, revisiting past entries and keeping them private with a biometric lock.'],
 ['cattinder','Cattinder','cat.png','#ffab95','Sokak hayvanları için geliştirdiğim bir uygulama. Cattinder şimdilik projenin çalışma adı.','An app for street animals. Cattinder is the working title while I develop it.'],
@@ -78,12 +87,20 @@ const buttons=projects.map(([id,name,img],i)=>{
  const b=document.createElement('button');b.innerHTML='<img alt="" src="'+img+'"><span>'+name+'</span>';if(i>=5)b.innerHTML='<img alt="" src="'+img+'"><span><strong>'+name+'</strong><small data-en="In development">Geliştirme aşamasında</small></span>';
  b.onclick=()=>{location.hash=id;if(i>=5)window.scrollTo(0,0)};$(i>=5?'.games':'nav').append(b);return b
 });
+const storeImages=shots.map(b=>b.firstElementChild.getAttribute('src'));
+const astraImages=[
+ ['astra-tarot.webp','Tarot açılımları','Tarot spreads'],
+ ['astra-card.webp','Günün tarot kartı','Daily tarot card'],
+ ['astra-moon.webp','Ay evresi ve burç yorumu','Moon phase and horoscope']
+];
+let selected='';
 function show(n){
  current=(n+3)%3;
  shots.forEach((el,i)=>{
  el.dataset.pos=(i-current+3)%3;
  el.setAttribute('aria-label',(i===current?tr('Büyüt ','Enlarge '):tr('Görsel ','Image '))+(i+1))
  });
+ if(selected==='astra')$('figcaption span').textContent=astraImages[current][en?2:1];
  $('output').textContent='0'+(current+1)+' / 03'
 }
 function render(){
@@ -99,18 +116,41 @@ function render(){
  $('#lang').textContent=tr('EN','TR');
  $('#status').textContent=i?tr('Geliştirme aşamasında','In development'):tr('Google Play’de yayında','Available on Google Play');
  $('h1').textContent=name;$('p').textContent=tr(desc,english);
- $('#icon').src=img;$('#icon').hidden=!!i;
- $('#art').hidden=!i;if(i)$('#art').src=img;
- $('figcaption').hidden=!!i;shots.forEach(b=>b.hidden=!!i);show(current);
+ const astra=id==='astra',gallery=astra||id==='replik';
+ if(selected!==id){current=0;$('dialog').close()}
+ selected=id;
+ $('article').classList.toggle('astra',astra);
+ $('#icon').src=img;$('#icon').hidden=!gallery;
+ $('#art').hidden=gallery;if(!gallery)$('#art').src=img;
+ $('figcaption').hidden=!gallery;
+ shots.forEach((b,j)=>{
+   b.hidden=!gallery;
+   if(!gallery)return;
+   const image=b.firstElementChild,src=astra?astraImages[j][0]:storeImages[j];
+   if(image.getAttribute('src')!==src)image.src=src;
+   image.alt=astra?astraImages[j][en?2:1]:name+' '+(j+1);
+ });
+ show(current);
  $('#prev').ariaLabel=tr('Önceki','Previous');$('#next').ariaLabel=tr('Sonraki','Next');
  const links=$('.links');links.replaceChildren();links.hidden=!url;
  function link(href,title){const a=document.createElement('a');a.href=href;a.textContent=title+' ↗';links.append(a)}
+ if(astra){
+   links.hidden=false;
+   const open=document.createElement('button');open.textContent=tr('Görseli büyüt','Enlarge image');
+   open.onclick=()=>shots[current].click();links.append(open)
+ }
  if(!i)link('https://play.google.com/store/apps/details?id=com.sahsori.repliklegends',tr('Google Play’den indir','Get it on Google Play'));
  if(url)link(url,i===2?tr('Prototipi aç','Open prototype'):tr('Projeyi incele','View project'))
 }
 $('#lang').onclick=()=>{en=!en;render()};
-shots.forEach((el,i)=>el.onclick=()=>{if(i!==current)return show(i);$('dialog img').src=el.firstElementChild.src;$('dialog').showModal()});
+shots.forEach((el,i)=>el.onclick=()=>{if(i!==current)return show(i);$('dialog img').alt=el.firstElementChild.alt;$('dialog img').src=el.firstElementChild.src;$('dialog').showModal()});
 $('dialog').onclick=()=>$('dialog').close();
+$('dialog').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1));
+ const shot=shots[current].firstElementChild;
+ $('dialog img').src=shot.src;$('dialog img').alt=shot.alt;
+};
 $('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show(current+1);
 $('figure').onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
 window.onhashchange=()=>{render();if(location.hash==='#games')$('#games').scrollIntoView()};render();if(location.hash==='#games')$('#games').scrollIntoView()
